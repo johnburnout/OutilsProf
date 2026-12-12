@@ -5,12 +5,15 @@ Toutes les modifications notables de ce projet sont documentées dans ce fichier
 Le format est basé sur [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/)
 et ce projet adhère au [Semantic Versioning](https://semver.org/lang/fr/).
 
-## [Non publié]
+## [1.15.1] - 2026-12-12
 
 ### Corrigé
 - `\axegradue` et `\reperegradue` (et leurs variantes `…points`) :
   les points sont marqués d'une croix de la couleur du point, selon la
   convention scolaire, et non plus d'un disque plein.
+
+### Version
+- 1.15.0 → 1.15.1
 
 ## [1.15.0] - 2026-11-07
 
