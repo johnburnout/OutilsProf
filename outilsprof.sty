@@ -87,6 +87,14 @@
 
 \newlength{\op@largeurPt}
 
+% Point marqué d'une croix (convention scolaire), pas d'un disque.
+% #1 : coordonnées TikZ sans parenthèses ; #2 : couleur
+\newcommand{\op@croixPoint}[2]{%
+    \draw[#2, line width=1.1pt, line cap=round]
+        ([shift={(-2.5pt,-2.5pt)}]#1) -- ([shift={(2.5pt,2.5pt)}]#1)
+        ([shift={(-2.5pt,2.5pt)}]#1) -- ([shift={(2.5pt,-2.5pt)}]#1);%
+}
+
 \NewDocumentCommand{\axegradue}{O{}}{%
     \begingroup
     \csname __axe_recuperer:n\endcsname {#1}%
@@ -128,8 +136,7 @@
             \fi
             % Même échelle que les graduations (et non fin-debut)
             \pgfmathsetmacro{\op@x}{((\op@position-\op@axeDebut)/\op@axePas)*\op@pasPrincipal}%
-            \fill[\op@couleurPoint] (\op@x pt,0) circle (2.5pt);
-            \draw[black, thick] (\op@x pt,0) circle (2.5pt);
+            \op@croixPoint{\op@x pt,0}{\op@couleurPoint}%
             \node[above, font=\small\bfseries, black, yshift=2pt]
                 at (\op@x pt,0) {\op@nom};
         }
@@ -438,8 +445,7 @@
             \op@repereExtraireCoords{\op@coordsPoint}{\op@px}{\op@py}%
             \pgfmathsetmacro{\op@pxFig}{(\op@px-\op@bgX)*\op@repereunite}%
             \pgfmathsetmacro{\op@pyFig}{(\op@py-\op@bgY)*\op@repereunite}%
-            \fill[\op@couleurPoint] (\op@pxFig pt,\op@pyFig pt) circle (2.5pt);
-            \draw[black, thick] (\op@pxFig pt,\op@pyFig pt) circle (2.5pt);
+            \op@croixPoint{\op@pxFig pt,\op@pyFig pt}{\op@couleurPoint}%
             \ifnum\op@repereAfficherNom=1
                 \node[above right, font=\small\bfseries, black,
                       xshift=2pt, yshift=1pt]
